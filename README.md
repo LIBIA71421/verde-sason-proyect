@@ -1,59 +1,37 @@
-# VerdeSason0
+# Plataforma de Pedidos Online "Verde Sazón"
+Sistema de información web y móvil (PWA) diseñado para transformar la alimentación saludable de profesionales con agendas exigentes.
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.1.
+## Descripción
+Verde Sazón es una solución integral para la gestión de pedidos y planes de suscripción de gastronomía saludable y gourmet. El sistema centraliza la logística entre clientes, cocina y repartidores, optimizando la personalización de menús inteligentes y la administración operativa del restaurante.
 
-## Development server
+## Tecnologías
+Stack tecnológico seleccionado para garantizar una experiencia de aplicación de una sola página (SPA) y rendimiento móvil:
+* Frontend:  (Enfoque SPA y PWA).
+* Backend / Real-time:  (WebSockets para actualización de estados en tiempo real).
+* Base de Datos: (Persistencia de datos y suscripciones).
+* Arquitectura: (Ports & Adapters).
 
-To start a local development server, run:
+## Equipo (Verde Sazón)
+* Alejandro Daza - Scrum Master.
+* Alvaro Torrico - Product Owner.
+* Libia Roman - Equipo de Desarrollo.
+* Adriana Cañaviri - Responsable de Calidad.
 
-```bash
-ng serve
-```
+## Configuraciones
+* Entorno: Configurar Node.js y Angular CLI para el desarrollo del frontend.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+* Firebase: Vincular el proyecto con una instancia de Firebase (Capa gratuita) para la persistencia y autenticación.
 
-## Code scaffolding
+* Roles: El sistema debe inicializarse con los 4 roles definidos: Cliente, Administrador, Cocina y Delivery.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Historias de Usuario (HU)
+Como [rol: Cliente | Admin | Cocina | Delivery]
+Quiero [funcionalidad específica]
+Para [beneficio o valor de negocio]
 
-```bash
-ng generate component component-name
-```
+## Criterios de Aceptación
+Deben incluir validaciones de flujo (ej. el pedido solo pasa a delivery si cocina marcó "Listo para despacho").
+Deben asegurar la sincronización en tiempo real entre los módulos involucrados.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Estimación
+Se medirá según el Plan de Sprints (Sprints de 1 a 2 semanas de duración).
