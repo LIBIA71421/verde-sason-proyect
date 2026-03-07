@@ -1,0 +1,72 @@
+<div class="user-management">
+  <div class="management-header">
+    <h1>Gestión de Usuarios</h1>
+    <a routerLink="/admin" class="btn-back">← Volver al Dashboard</a>
+  </div>
+
+  <div class="filters-section">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      placeholder="Buscar por nombre o email..."
+      class="search-input"
+    />
+    <select [(ngModel)]="selectedRole" class="role-filter">
+      <option value="ALL">Todos los roles</option>
+      <option value="CLIENT">Clientes</option>
+      <option value="ADMIN">Administradores</option>
+      <option value="SUPER_ADMIN">Super Admin</option>
+    </select>
+  </div>
+
+  <div class="users-table" *ngIf="users$ | async as users">
+    <table>
+      <thead>
+        <tr>
+          <th>Usuario</th>
+          <th>Email</th>
+          <th>Teléfono</th>
+          <th>Rol</th>
+          <th>Fecha Registro</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>
+            <div class="user-info">
+              <div class="user-avatar">{{ user.name.charAt(0) }}</div>
+              <span>{{ user.name }}</span>
+            </div>
+          </td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.phone || 'N/A' }}</td>
+          <td>
+            <span class="role-badge" [ngClass]="getRoleBadgeClass(user.role)">
+              {{ getRoleLabel(user.role) }}
+            </span>
+          </td>
+          <td>{{ user.createdAt | date: 'short' }}</td>
+          <td>
+            <div class="actions">
+              <select
+                (change)="updateRole(user, $any($event.target).value)"
+                [value]="user.role"
+                class="role-select"
+              >
+                <option value="CLIENT">Cliente</option>
+                <option value="ADMIN">Admin</option>
+                <option value="SUPER_ADMIN">Super Admin</option>
+              </select>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!(users$ | async)" class="loading">
+    <p>Cargando usuarios...</p>
+  </div>
+</div>
+
