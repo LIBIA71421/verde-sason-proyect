@@ -21,17 +21,3 @@ Stack tecnológico seleccionado para garantizar una experiencia de aplicación d
 * Entorno: Configurar Node.js y Angular CLI para el desarrollo del frontend.
 
 * Firebase: Vincular el proyecto con una instancia de Firebase (Capa gratuita) para la persistencia y autenticación.
-
-* Roles: El sistema debe inicializarse con los 4 roles definidos: Cliente, Administrador, Cocina y Delivery.
-
-## Historias de Usuario (HU)
-Como [rol: Cliente | Admin | Cocina | Delivery]
-Quiero [funcionalidad específica]
-Para [beneficio o valor de negocio]
-
-## Criterios de Aceptación
-Deben incluir validaciones de flujo (ej. el pedido solo pasa a delivery si cocina marcó "Listo para despacho").
-Deben asegurar la sincronización en tiempo real entre los módulos involucrados.
-
-## Estimación
-Se medirá según el Plan de Sprints (Sprints de 1 a 2 semanas de duración).
