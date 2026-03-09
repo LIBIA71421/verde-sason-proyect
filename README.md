@@ -1,59 +1,166 @@
-# VerdeSason0
+# Verde Sason0
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.1.
+Proyecto monorepo con **Angular** (frontend) y **Express** (backend) en TypeScript.
 
-## Development server
+## 📁 Estructura del Proyecto
 
-To start a local development server, run:
-
-```bash
-ng serve
+```
+verde-sason0/
+├── src/
+│   ├── backend/          # Servidor Express (Node.js)
+│   │   └── server.ts     # API REST
+│   └── frontend/         # Aplicación Angular
+│       ├── app/          # Componentes y servicios
+│       ├── main.ts       # Bootstrap de Angular
+│       ├── index.html    # HTML principal
+│       └── styles.css    # Estilos globales
+├── public/               # Assets estáticos
+├── dist/                 # Build outputs
+├── angular.json          # Configuración Angular
+├── tsconfig.json         # TypeScript config base
+├── tsconfig.app.json     # TypeScript para frontend
+├── tsconfig.backend.json # TypeScript para backend
+└── package.json          # Dependencias y scripts
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 🚀 Inicio Rápido
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+### Instalar dependencias
 ```bash
-ng generate component component-name
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Ejecutar en desarrollo
 
+**Opción 1: Frontend y Backend por separado (recomendado)**
 ```bash
-ng generate --help
+# Terminal 1 - Backend (puerto 3000)
+npm run start:backend
+
+# Terminal 2 - Frontend (puerto 4200)
+npm start
 ```
 
-## Building
-
-To build the project run:
-
+**Opción 2: Solo Frontend**
 ```bash
-ng build
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Abre tu navegador en:
+- Frontend: http://localhost:4200
+- Backend API: http://localhost:3000
 
-## Running unit tests
+## 📋 Scripts Disponibles
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Frontend (Angular)
+- `npm start` - Servidor de desarrollo
+- `npm run build` - Compilar para producción
+- `npm test` - Ejecutar tests
+- `npm run watch` - Build en modo watch
 
+### Backend (Express)
+- `npm run start:backend` - Iniciar servidor backend
+- `npm run build:backend` - Compilar TypeScript del backend
+- `npm run dev:backend` - Desarrollo con auto-reload (nodemon)
+
+## 🔧 Desarrollo
+
+### Frontend (Angular)
+
+#### Generar componentes
 ```bash
-ng test
+ng generate component nombre-componente
+ng generate service nombre-servicio
+ng generate module nombre-modulo
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+#### Estructura proyectada
+```
+frontend/app/
+├── components/    # Componentes reutilizables
+├── services/      # Servicios e inyección
+├── models/        # Interfaces y tipos
+├── guards/        # Route guards
+└── interceptors/  # HTTP interceptors
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Backend (Express)
 
-## Additional Resources
+#### Estructura proyectada
+```
+backend/
+├── controllers/   # Lógica de controladores
+├── routes/        # Definición de rutas
+├── models/        # Modelos de datos
+├── middleware/    # Middleware personalizado
+├── services/      # Lógica de negocio
+├── utils/         # Utilidades
+└── server.ts      # Punto de entrada
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+#### Endpoints disponibles
+- `GET /` - Info del API
+- `GET /api/health` - Health check
+- `GET /api/users` - Lista de usuarios
+- `POST /api/users` - Crear usuario
+
+## 🌐 CORS
+
+El backend está configurado para aceptar peticiones desde `http://localhost:4200`. Para producción, actualiza en `src/backend/server.ts`:
+
+```typescript
+app.use(cors({
+  origin: 'https://tu-dominio.com',
+  credentials: true
+}));
+```
+
+## 🏗️ Build para Producción
+
+### Frontend
+```bash
+npm run build
+# Output en: dist/verde-sason0/
+```
+
+### Backend
+```bash
+npm run build:backend
+# Output en: dist/backend/
+```
+
+### Ejecutar backend compilado
+```bash
+node dist/backend/server.js
+```
+
+## 🧪 Testing
+
+### Frontend (Vitest)
+```bash
+npm test
+```
+
+### Backend
+Para añadir tests al backend, instala Jest:
+```bash
+npm install -D jest @types/jest ts-jest
+```
+
+## 📦 Dependencias Principales
+
+### Frontend
+- Angular 21.2.0
+- RxJS 7.8.0
+- TypeScript 5.9.2
+
+### Backend
+- Express 4.x
+- CORS
+- TypeScript 5.9.2
+
+### Dev Tools
+- Angular CLI 21.2.1
+- ts-node
+- nodemon
+
