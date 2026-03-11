@@ -1,0 +1,82 @@
+// Firebase Realtime Database security rules
+// Deploy to Firebase using: firebase deploy --only database
+
+{
+  "rules": {
+    "orders": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "$orderId": {
+        ".validate": "newData.hasChildren(['id', 'userId', 'status', 'items', 'delivery', 'subtotal', 'tax', 'deliveryFee', 'total'])",
+        "id": {
+          ".validate": "newData.isString()"
+        },
+        "userId": {
+          ".validate": "newData.isString() && newData.val() === auth.uid"
+        },
+        "status": {
+          ".validate": "newData.isString() && newData.val() =~ /^(PENDING|CONFIRMED|PREPARING|READY|DISPATCHED|DELIVERED|CANCELLED)$/"
+        },
+        "items": {
+          ".validate": "newData.isArray()"
+        },
+        "delivery": {
+          ".validate": "newData.hasChildren(['street', 'number', 'city', 'state', 'zipCode', 'country', 'phone'])"
+        },
+        "subtotal": {
+          ".validate": "newData.isNumber()"
+        },
+        "tax": {
+          ".validate": "newData.isNumber()"
+        },
+        "deliveryFee": {
+          ".validate": "newData.isNumber()"
+        },
+        "total": {
+          ".validate": "newData.isNumber()"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber()"
+        }
+      }
+    },
+    "carts": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "$userId": {
+        ".validate": "$userId === auth.uid",
+        "id": {
+          ".validate": "newData.isString()"
+        },
+        "userId": {
+          ".validate": "newData.isString() && newData.val() === auth.uid"
+        },
+        "items": {
+          ".validate": "newData.isArray()"
+        },
+        "subtotal": {
+          ".validate": "newData.isNumber()"
+        },
+        "tax": {
+          ".validate": "newData.isNumber()"
+        },
+        "deliveryFee": {
+          ".validate": "newData.isNumber()"
+        },
+        "total": {
+          ".validate": "newData.isNumber()"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber()"
+        }
+      }
+    }
+  }
+}
+

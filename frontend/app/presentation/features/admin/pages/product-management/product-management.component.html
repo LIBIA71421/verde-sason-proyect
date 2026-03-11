@@ -1,0 +1,139 @@
+<div class="product-management">
+  <div class="management-header">
+    <h1>Gestión de Productos</h1>
+
+    <div class="header-actions">
+      <button class="btn-add" (click)="openCreateModal()">➕ Agregar Producto</button>
+      <a routerLink="/admin" class="btn-back">← Volver al Dashboard</a>
+    </div>
+  </div>
+
+  <div class="products-grid" *ngIf="products$ | async as products">
+    <div *ngFor="let product of products" class="product-admin-card">
+      <img [src]="product.image" [alt]="product.name" class="product-image" />
+
+      <div class="product-details">
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+
+        <div class="product-meta">
+          <span>🕐 {{ product.preparationTime }} min</span>
+          <span *ngIf="product.calories">🔥 {{ product.calories }} kcal</span>
+          <span *ngIf="product.rating">⭐ {{ product.rating }}</span>
+        </div>
+      </div>
+
+      <div class="product-actions">
+        <div class="price-section">
+          <span class="price-label">Precio:</span>
+
+          <div *ngIf="selectedProduct?.id !== product.id" class="price-display">
+            <span class="price">{{ formatPrice(product.price) }}</span>
+            <button (click)="startEditPrice(product)" class="btn-edit">✏️ Editar</button>
+          </div>
+
+          <div *ngIf="selectedProduct?.id === product.id && editMode" class="price-edit">
+            <input
+              type="number"
+              [(ngModel)]="newPrice"
+              step="0.01"
+              min="0"
+              class="price-input"
+            />
+            <button (click)="savePrice()" class="btn-save">✓</button>
+            <button (click)="cancelEdit()" class="btn-cancel">✗</button>
+          </div>
+        </div>
+
+        <div class="availability-section">
+          <span class="availability-label">Disponibilidad:</span>
+          <label class="toggle-switch">
+            <input
+              type="checkbox"
+              [checked]="product.available"
+              (change)="toggleAvailability(product)"
+            />
+            <span class="slider"></span>
+          </label>
+          <span [class.available]="product.available" [class.unavailable]="!product.available">
+            {{ product.available ? 'Disponible' : 'No disponible' }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!(products$ | async)" class="loading">
+    <p>Cargando productos...</p>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="showCreateModal" (click)="closeCreateModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Agregar Producto</h2>
+      <button class="btn-close" (click)="closeCreateModal()">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Nombre</label>
+        <input [(ngModel)]="newProduct.name" type="text" placeholder="Nombre del producto" />
+      </div>
+
+      <div class="form-group">
+        <label>Descripción</label>
+        <textarea
+          [(ngModel)]="newProduct.description"
+          rows="3"
+          placeholder="Descripción del producto"
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Precio</label>
+        <input [(ngModel)]="newProduct.price" type="number" step="0.01" min="0" />
+      </div>
+
+      <div class="form-group">
+        <label>Imagen (URL)</label>
+        <input [(ngModel)]="newProduct.image" type="text" placeholder="https://..." />
+      </div>
+
+      <div class="form-group">
+        <label>Categoría</label>
+        <select [(ngModel)]="newProduct.categoryId">
+          <option value="1">Ensaladas</option>
+          <option value="2">Bowls</option>
+          <option value="3">Smoothies</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Tiempo de preparación (min)</label>
+        <input [(ngModel)]="newProduct.preparationTime" type="number" min="1" />
+      </div>
+
+      <div class="form-group">
+        <label>Calorías</label>
+        <input [(ngModel)]="newProduct.calories" type="number" min="0" />
+      </div>
+
+      <div class="form-group checkbox-group">
+        <label>
+          <input [(ngModel)]="newProduct.available" type="checkbox" />
+          Disponible
+        </label>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-save" (click)="createProduct()" [disabled]="isSavingProduct">
+        {{ isSavingProduct ? 'Guardando...' : 'Guardar' }}
+      </button>
+      <button class="btn-cancel" (click)="closeCreateModal()" [disabled]="isSavingProduct">
+        Cancelar
+      </button>
+    </div>
+  </div>
+</div>

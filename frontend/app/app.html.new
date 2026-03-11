@@ -1,0 +1,60 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <a href="/home" class="navbar-brand">Verde & Sason</a>
+    <div class="navbar-menu">
+      <a href="/home">Inicio</a>
+      <a href="/products">Menú</a>
+      <a href="/cart">Carrito</a>
+      <a href="/auth/login">Login</a>
+    </div>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>
+
+<style>
+  :host {
+    display: block;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: #333;
+  }
+
+  .navbar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+
+  .navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .navbar-brand {
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+    color: white;
+  }
+
+  .navbar-menu {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .navbar-menu a {
+    color: white;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .navbar-menu a:hover {
+    opacity: 0.8;
+  }
+</style>
+

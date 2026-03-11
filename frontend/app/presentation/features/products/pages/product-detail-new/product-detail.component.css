@@ -1,0 +1,350 @@
+.product-detail-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.btn-back {
+  margin-bottom: 20px;
+  padding: 10px 20px;
+  background: #d9e8db;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.2s;
+}
+
+.btn-back:hover {
+  background: #a8d8ba;
+}
+
+.product-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  background: white;
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .product-detail {
+    grid-template-columns: 1fr;
+  }
+}
+
+.product-image-section {
+  position: relative;
+}
+
+.product-image {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+  max-height: 500px;
+}
+
+.product-badges {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+.badge {
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.badge-available {
+  background: #7ecb8f;
+  color: #1f4d39;
+}
+
+.badge-unavailable {
+  background: #f44336;
+  color: white;
+}
+
+.product-info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.product-info-section h1 {
+  font-size: 32px;
+  color: #2d6a4f;
+  margin: 0;
+}
+
+.product-meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: #666;
+}
+
+.product-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.product-description {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #555;
+}
+
+.price-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  background: #f0f8f4;
+  border-radius: 8px;
+}
+
+.price-label {
+  font-size: 16px;
+  color: #666;
+}
+
+.price {
+  font-size: 28px;
+  font-weight: 700;
+  color: #7ECB8F;
+}
+
+.ingredients-section h3,
+.quantity-section h3,
+.notes-section h3 {
+  font-size: 20px;
+  color: #2d6a4f;
+  margin-bottom: 15px;
+}
+
+.ingredients-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.ingredient-card {
+  padding: 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.ingredient-card:not(.unavailable):hover {
+  border-color: #A8D8BA;
+  transform: translateY(-2px);
+}
+
+.ingredient-card.selected {
+  border-color: #A8D8BA;
+  background: #F0F8F4;
+}
+
+.ingredient-card.unavailable {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #f5f5f5;
+}
+
+.ingredient-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.ingredient-name {
+  font-weight: 600;
+  color: #2d6a4f;
+}
+
+.ingredient-price {
+  color: #7ECB8F;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.ingredient-description {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.ingredient-status {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.unavailable-text {
+  font-size: 12px;
+  color: #f44336;
+}
+
+.selected-icon {
+  color: #2d6a4f;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.quantity-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.btn-quantity {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #A8D8BA;
+  background: white;
+  color: #7ECB8F;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-quantity:hover:not(:disabled) {
+  background: #A8D8BA;
+  color: white;
+}
+
+.btn-quantity:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.quantity-value {
+  font-size: 24px;
+  font-weight: 600;
+  color: #2d6a4f;
+  min-width: 40px;
+  text-align: center;
+}
+
+.notes-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.notes-input {
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  transition: border-color 0.3s;
+}
+
+.notes-input:focus {
+  outline: none;
+  border-color: #A8D8BA;
+}
+
+.character-count {
+  text-align: right;
+  color: #999;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.order-summary {
+  background: #f0f8f4;
+  padding: 20px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  color: #555;
+}
+
+.summary-row.total {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2d6a4f;
+  padding-top: 10px;
+  border-top: 2px solid #d9e8db;
+  margin-top: 5px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.btn-add-to-cart {
+  flex: 1;
+  padding: 16px;
+  background: linear-gradient(135deg, #A8D8BA 0%, #7ECB8F 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.btn-add-to-cart:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(168, 216, 186, 0.3);
+}
+
+.btn-add-to-cart:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.floating-cart {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  background: #2d6a4f;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 12px 16px;
+  border-radius: 999px;
+  box-shadow: 0 8px 16px rgba(45, 106, 79, 0.3);
+  z-index: 20;
+}
+
+.floating-cart:hover {
+  background: #24563f;
+}
+
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  font-size: 18px;
+  color: #2d6a4f;
+}
