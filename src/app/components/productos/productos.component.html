@@ -1,0 +1,182 @@
+<div class="product-management">
+    <div class="management-header">
+        <h1>Gestión de Productos</h1>
+
+        <div class="header-actions">
+        <button class="btn-add" (click)="openCreateModal()">➕ Agregar Producto</button>
+        <a routerLink="/admin" class="btn-back">← Volver al Dashboard</a>
+        </div>
+    </div>
+
+    <!-- Lista -->
+    <div class="products-grid">
+    <div *ngFor="let p of productos" class="product-admin-card">
+
+        <!-- imagen: aún no tienes este campo -->
+        <img src="{{p.imagen}}" alt="{{ p.nombre }}" class="product-image" />
+
+        <div class="product-details">
+        <h3>{{ p.nombre }}</h3>
+        <p>{{ p.descripcion }}</p>
+
+        <div class="product-meta">
+            <!-- preparationTime y calories aún no tienes -->
+            <span class="product-cat">{{ p.categoria }}</span>
+        </div>
+        </div>
+
+        <div class="product-actions">
+        <div class="price-section">
+            <span class="price-label">Precio:</span>
+
+            <div *ngIf="selectedProduct?.id !== p.id" class="price-display">
+            <span class="price">Bs. {{ p.precio }}</span>
+            <button (click)="startEditPrice(p)" class="btn-edit">✏️ Editar</button>
+            </div>
+
+            <div *ngIf="selectedProduct?.id === p.id && editMode" class="price-edit">
+            <input
+                type="number"
+                [(ngModel)]="newPrice"
+                step="0.01"
+                min="0"
+                class="price-input"
+            />
+            <button (click)="savePrice()" class="btn-save">✓</button>
+            <button (click)="cancelEdit()" class="btn-cancel">✗</button>
+            </div>
+        </div>
+
+        <div class="availability-section">
+            <span class="availability-label">Disponibilidad:</span>
+            <label class="toggle-switch">
+            <input
+                type="checkbox"
+                [checked]="p.disponible"
+                (change)="toggleAvailability(p)"
+            />
+            <span class="slider"></span>
+            </label>
+            <span [class.available]="p.disponible" [class.unavailable]="!p.disponible">
+            {{ p.disponible ? 'Disponible' : 'No disponible' }}
+            </span>
+        </div>
+
+        <!-- botones de tu base -->
+        <div class="card-actions">
+            <button (click)="editar(p)" class="btn-edit">✏️</button>
+            <button (click)="eliminar(p.id!)" class="btn-delete">🗑️</button>
+        </div>
+
+        </div>
+    </div>
+    </div>
+
+</div>
+
+<div class="modal-overlay" *ngIf="showCreateModal" (click)="closeCreateModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()" >
+    <div class="modal-header">
+      <h2>Agregar Producto</h2>
+      <button class="btn-close" (click)="closeCreateModal()">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Nombre</label>
+        <input [(ngModel)]="form.nombre" type="text" placeholder="Nombre del producto" />
+      </div>
+
+      <div class="form-group">
+        <label>Descripción</label>
+        <textarea
+          [(ngModel)]="form.descripcion"
+          rows="3"
+          placeholder="Descripción del producto"
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Precio</label>
+        <input [(ngModel)]="form.precio" type="number" step="0.01" min="0" />
+      </div>
+
+      <div class="form-group">
+        <label>Imagen (URL)</label>
+        <input [(ngModel)]="form.imagen" type="text" placeholder="https://..." />
+      </div>
+
+      <div class="form-group">
+        <label>Categoría</label>
+        <select [(ngModel)]="form.categoria" >
+          <option value="1">Ensaladas</option>
+          <option value="2">Bowls</option>
+          <option value="3">Smoothies</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Tiempo de preparación (min)</label>
+        <input type="number" min="1" />
+      </div>
+
+      <div class="form-group">
+        <label>Calorías</label>
+        <input type="number" min="0" />
+      </div>
+
+      <div class="form-group checkbox-group">
+        <label>
+          <input [(ngModel)]="form.disponible"  type="checkbox" />
+          Disponible
+        </label>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-save" (click)="guardar()">
+        {{ editando ? 'Actualizar' : 'Agregar' }}
+      </button>
+      <button class="btn-cancel" *ngIf="editando" (click)="cancelar()">
+        Cancelar
+      </button>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!--
+<div style="max-width:700px; margin:auto; padding:20px; font-family:sans-serif">
+  <h1>🍔 Menú Fast Food</h1>
+
+  //formulario
+  <div style="border:1px solid #ddd; padding:16px; border-radius:8px; margin-bottom:24px">
+    <h3>{{ editando ? 'Editar' : 'Nuevo' }} Producto</h3>
+    <input [(ngModel)]="form.nombre" placeholder="Nombre" style="display:block;width:100%;margin-bottom:8px;padding:8px"><br>
+    <input [(ngModel)]="form.descripcion" placeholder="Descripción" style="display:block;width:100%;margin-bottom:8px;padding:8px"><br>
+    <input [(ngModel)]="form.precio" type="number" placeholder="Precio" style="display:block;width:100%;margin-bottom:8px;padding:8px"><br>
+    <input [(ngModel)]="form.categoria" placeholder="Categoría" style="display:block;width:100%;margin-bottom:8px;padding:8px"><br>
+    <label>
+      <input [(ngModel)]="form.disponible" type="checkbox"> Disponible
+    </label><br><br>
+    <button (click)="guardar()" style="margin-right:8px;padding:8px 16px;background:#e67e22;color:white;border:none;border-radius:4px;cursor:pointer">
+      {{ editando ? 'Actualizar' : 'Agregar' }}
+    </button>
+    <button *ngIf="editando" (click)="cancelar()" style="padding:8px 16px;cursor:pointer">Cancelar</button>
+  </div>
+
+  //lista
+  <div *ngFor="let p of productos" style="border:1px solid #eee;padding:12px;border-radius:8px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <strong>{{ p.nombre }}</strong> — ${{ p.precio }}<br>
+      <small>{{ p.descripcion }} | {{ p.categoria }} | {{ p.disponible ? '✅' : '❌' }}</small>
+    </div>
+    <div>
+      <button (click)="editar(p)" style="margin-right:8px;padding:6px 12px;cursor:pointer">✏️</button>
+      <button (click)="eliminar(p.id!)" style="padding:6px 12px;background:#e74c3c;color:white;border:none;border-radius:4px;cursor:pointer">🗑️</button>
+    </div>
+  </div>
+</div> 
+-->
