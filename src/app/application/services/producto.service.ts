@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { initializeApp } from 'firebase/app';
 import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, onSnapshot } from 'firebase/firestore';
 import { Observable } from 'rxjs';
-import { Producto } from '../models/producto.model';
+import { Producto } from '../../models/producto.model';
 import { environment } from '../../environments/environment';
 
 const app = initializeApp(environment.firebaseConfig);

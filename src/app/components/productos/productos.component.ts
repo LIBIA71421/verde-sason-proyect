@@ -1,7 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ProductoService } from '../../services/producto.service';
+import { ProductoService } from '../../application/services/producto.service';
 import { Producto } from '../../models/producto.model';
 
 @Component({
@@ -94,7 +94,7 @@ export class ProductosComponent implements OnInit {
   openCreateModal(): void {
     this.showCreateModal = true;
   }
-  
+
   resetNewProduct(): void {
     this.newProduct = {
       nombre: '',
@@ -132,5 +132,5 @@ export class ProductosComponent implements OnInit {
     }
   }
 
-  
+
 }
