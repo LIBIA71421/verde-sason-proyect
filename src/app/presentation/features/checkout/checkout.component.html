@@ -1,0 +1,58 @@
+<div class="checkout-container">
+  <h2>Formulario de Checkout</h2>
+  <p>Por favor, completa tus datos para finalizar el pedido de <strong>Verde Sazón</strong>.</p>
+
+  <hr>
+
+  <section class="form-section">
+    <h3>Datos de Entrega</h3>
+    
+    <div class="input-group">
+      <label for="nombre">Nombre Completo:</label>
+      <input 
+        type="text" 
+        id="nombre" 
+        [(ngModel)]="nombreCliente" 
+        placeholder="Ej. Alejandro Daza"
+        required>
+    </div>
+
+    <div class="input-group">
+      <label for="direccion">Dirección de Entrega:</label>
+      <input 
+        type="text" 
+        id="direccion" 
+        [(ngModel)]="direccion" 
+        placeholder="Calle, Número y Zona"
+        required>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h3>Selección de Pago</h3>
+    <div class="payment-options">
+      <label>
+        <input type="radio" name="pago" value="Efectivo" [(ngModel)]="metodoPago"> Efectivo
+      </label>
+      <label>
+        <input type="radio" name="pago" value="QR" [(ngModel)]="metodoPago"> Transferencia QR
+      </label>
+      <label>
+        <input type="radio" name="pago" value="Tarjeta" [(ngModel)]="metodoPago"> Tarjeta de Crédito/Débito
+      </label>
+    </div>
+  </section>
+
+  <div *ngIf="mensajeError" class="error-banner">
+    <p>⚠️ {{ mensajeError }}</p>
+  </div>
+
+  <div class="actions">
+    <button 
+      class="btn-confirm" 
+      (click)="confirmarCompra()"
+      [disabled]="!nombreCliente || !direccion">
+      Confirmar y Realizar Pedido
+    </button>
+  </div>
+</div>
