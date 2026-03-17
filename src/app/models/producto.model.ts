@@ -6,4 +6,5 @@ export interface Producto {
   imagen: string;
   categoria: string;
   disponible: boolean;
+  ingredientes?: string[];
 }

@@ -439,3 +439,135 @@ input:checked + .slider:before {
   align-items: center;
   gap: 8px;
 }
+
+/* Validaciones */
+.input-error {
+  border: 1.5px solid #e53e3e !important;
+  background-color: #fff5f5;
+}
+
+.error-msg {
+  color: #e53e3e;
+  font-size: 0.78rem;
+  margin-top: 4px;
+  display: block;
+}
+
+.required {
+  color: #e53e3e;
+  margin-left: 2px;
+}
+
+.required-note {
+  font-size: 0.78rem;
+  color: #718096;
+  margin-top: 8px;
+}
+
+/* Contador de caracteres */
+.field-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 4px;
+}
+
+.char-count {
+  font-size: 0.75rem;
+  color: #a0aec0;
+  margin-left: auto;
+}
+
+.char-limit {
+  color: #e53e3e;
+  font-weight: 600;
+}
+
+/* Preview de imagen */
+.img-preview {
+  margin-top: 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  max-height: 120px;
+}
+
+.img-preview img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+
+/* Ingredientes */
+.ingrediente-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.ingrediente-input-row input {
+  flex: 1;
+}
+
+.btn-add-ing {
+  background-color: #38a169;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+
+.btn-add-ing:hover {
+  background-color: #2f855a;
+}
+
+.ingredientes-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ingrediente-tag {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background-color: #e6fffa;
+  border: 1px solid #81e6d9;
+  color: #234e52;
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+}
+
+.btn-remove-ing {
+  background: none;
+  border: none;
+  color: #e53e3e;
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 0;
+  line-height: 1;
+}
+
+.btn-remove-ing:hover {
+  color: #c53030;
+}
+
+.ing-hint {
+  font-size: 0.75rem;
+  color: #a0aec0;
+  margin-top: 4px;
+}
+
+.ing-empty {
+  font-size: 0.78rem;
+  color: #a0aec0;
+  margin-top: 8px;
+  font-style: italic;
+}

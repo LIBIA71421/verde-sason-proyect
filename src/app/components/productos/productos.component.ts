@@ -25,6 +25,11 @@ export class ProductosComponent implements OnInit {
   showCreateModal = false;
   isSavingProduct = false;
 
+  nuevoIngrediente: string = '';
+
+  // ── Errores de validación ──────────────────────────────────────
+  formErrors: { [key: string]: string } = {};
+
   newProduct = {
     nombre: '',
     descripcion: '',
@@ -43,27 +48,135 @@ export class ProductosComponent implements OnInit {
   }
 
   formVacio(): Producto {
-    return { nombre: '', descripcion: '', precio: 0, imagen:'', categoria: '', disponible: true };
+    return {
+      nombre: '',
+      descripcion: '',
+      precio: 0,
+      imagen: '',
+      categoria: '',
+      disponible: true,
+      ingredientes: []   // ← array vacío por defecto
+    };
   }
 
+  // ── Ingredientes ──────────────────────────────────────────────
+  agregarIngrediente(): void {
+    const ing = this.nuevoIngrediente.trim();
+    if (!ing) return;
+
+    if (!this.form.ingredientes) this.form.ingredientes = [];
+
+    if (this.form.ingredientes.includes(ing)) {
+      this.formErrors['ingredientes'] = 'Este ingrediente ya fue agregado.';
+      return;
+    }
+    if (ing.length > 40) {
+      this.formErrors['ingredientes'] = 'El ingrediente no puede superar 40 caracteres.';
+      return;
+    }
+
+    this.form.ingredientes.push(ing);
+    this.nuevoIngrediente = '';
+    delete this.formErrors['ingredientes'];
+  }
+
+  eliminarIngrediente(index: number): void {
+    this.form.ingredientes?.splice(index, 1);
+  }
+
+  onIngredienteKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      this.agregarIngrediente();
+    }
+  }
+
+  // ── Validación principal ───────────────────────────────────────
+  validarFormulario(): boolean {
+    this.formErrors = {};
+
+    // Nombre
+    if (!this.form.nombre?.trim()) {
+      this.formErrors['nombre'] = 'El nombre es obligatorio.';
+    } else if (this.form.nombre.trim().length < 3) {
+      this.formErrors['nombre'] = 'El nombre debe tener al menos 3 caracteres.';
+    } else if (this.form.nombre.trim().length > 60) {
+      this.formErrors['nombre'] = 'El nombre no puede superar los 60 caracteres.';
+    }
+
+    // Descripción
+    if (!this.form.descripcion?.trim()) {
+      this.formErrors['descripcion'] = 'La descripción es obligatoria.';
+    } else if (this.form.descripcion.trim().length < 10) {
+      this.formErrors['descripcion'] = 'La descripción debe tener al menos 10 caracteres.';
+    } else if (this.form.descripcion.trim().length > 200) {
+      this.formErrors['descripcion'] = 'La descripción no puede superar los 200 caracteres.';
+    }
+
+    // Precio
+    if (this.form.precio === null || this.form.precio === undefined || this.form.precio === 0) {
+      this.formErrors['precio'] = 'El precio es obligatorio y debe ser mayor a 0.';
+    } else if (this.form.precio < 0) {
+      this.formErrors['precio'] = 'El precio no puede ser negativo.';
+    } else if (this.form.precio > 9999) {
+      this.formErrors['precio'] = 'El precio no puede superar Bs. 9999.';
+    }
+
+    // Imagen (URL)
+    if (!this.form.imagen?.trim()) {
+      this.formErrors['imagen'] = 'La URL de la imagen es obligatoria.';
+    } else if (!this.esUrlValida(this.form.imagen.trim())) {
+      this.formErrors['imagen'] = 'Ingresa una URL válida (debe comenzar con http:// o https://).';
+    }
+
+    // Categoría
+    if (!this.form.categoria?.trim()) {
+      this.formErrors['categoria'] = 'Debes seleccionar una categoría.';
+    }
+
+    return Object.keys(this.formErrors).length === 0;
+  }
+
+  // ── Helpers ───────────────────────────────────────────────────
+  private esUrlValida(url: string): boolean {
+    try {
+      const parsed = new URL(url);
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    } catch {
+      return false;
+    }
+  }
+
+  limpiarError(campo: string): void {
+    if (this.formErrors[campo]) {
+      delete this.formErrors[campo];
+    }
+  }
+
+  hayErrores(): boolean {
+    return Object.keys(this.formErrors).length > 0;
+  }
+
+  // ── CRUD ──────────────────────────────────────────────────────
   guardar() {
+    if (!this.validarFormulario()) return;
+
     if (this.editando?.id) {
       this.svc.updateProducto(this.editando.id, this.form);
     } else {
       this.svc.addProducto(this.form);
     }
-    this.cancelar();
 
-    if (!this.editando) {
-      this.closeCreateModal();
-    }
-    // o simplemente siempre cerrarlo:
+    this.cancelar();
     this.closeCreateModal();
   }
 
   editar(p: Producto) {
     this.editando = p;
-    this.form = { ...p };
+    this.form = { ...p, ingredientes: p.ingredientes ? [...p.ingredientes] : [] };
+    this.formErrors = {};
+    this.nuevoIngrediente = '';
+    this.showCreateModal = true;
   }
 
   eliminar(id: string) {
@@ -73,10 +186,12 @@ export class ProductosComponent implements OnInit {
   cancelar() {
     this.editando = null;
     this.form = this.formVacio();
+    this.formErrors = {};
+    this.nuevoIngrediente = '';  // ← limpia el input también
   }
 
   formatPrice(precio: number): string {
-    return '$' + precio.toFixed(2);
+    return 'Bs. ' + precio.toFixed(2);
   }
 
   startEditPrice(product: Producto): void {
@@ -88,13 +203,20 @@ export class ProductosComponent implements OnInit {
   closeCreateModal(): void {
     if (this.isSavingProduct) return;
     this.showCreateModal = false;
+    this.formErrors = {};
+    this.nuevoIngrediente = '';  // ← limpia el input al cerrar
     this.resetNewProduct();
+    this.cancelar();
   }
 
   openCreateModal(): void {
+    this.formErrors = {};
+    this.form = this.formVacio();
+    this.editando = null;
+    this.nuevoIngrediente = '';
     this.showCreateModal = true;
   }
-  
+
   resetNewProduct(): void {
     this.newProduct = {
       nombre: '',
@@ -109,7 +231,6 @@ export class ProductosComponent implements OnInit {
       reviews: 0,
     };
   }
-
 
   savePrice(): void {
     if (this.selectedProduct?.id) {
@@ -131,6 +252,4 @@ export class ProductosComponent implements OnInit {
       this.svc.updateProducto(p.id, { disponible: !p.disponible });
     }
   }
-
-  
 }
