@@ -1,0 +1,18 @@
+<header class="topbar">
+  <div class="brand" routerLink="/home">Verde & Sazón</div>
+
+  <nav class="nav-links">
+    <a routerLink="/home" routerLinkActive="active">Inicio</a>
+    <a routerLink="/products" routerLinkActive="active">Productos</a>
+    <a routerLink="/cobertura" routerLinkActive="active">Cobertura</a>
+    <a routerLink="/admin" routerLinkActive="active">Admin</a>
+  </nav>
+
+  <div class="session-actions">
+    <a class="btn btn-login" routerLink="/auth/login">Iniciar sesión</a>
+  </div>
+</header>
+
+<main class="page-content">
+  <router-outlet></router-outlet>
+</main>

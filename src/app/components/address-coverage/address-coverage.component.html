@@ -1,0 +1,92 @@
+<div class="coverage-validator">
+  <h2>¿Llegamos a tu dirección?</h2>
+  <p class="subtitle">Verifica si tu dirección está dentro de nuestra zona de cobertura para entrega a domicilio.</p>
+
+  <form [formGroup]="form" (ngSubmit)="validate()">
+
+    <div class="form-group">
+      <label for="address">Dirección</label>
+      <input
+        id="address"
+        formControlName="address"
+        type="text"
+        placeholder="Ej: Av. Principal 123, Miraflores"
+        class="form-control"
+      />
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="lat">Latitud</label>
+        <input
+          id="lat"
+          formControlName="lat"
+          type="number"
+          step="any"
+          placeholder="-12.0464"
+          class="form-control"
+        />
+      </div>
+      <div class="form-group">
+        <label for="lng">Longitud</label>
+        <input
+          id="lng"
+          formControlName="lng"
+          type="number"
+          step="any"
+          placeholder="-77.0428"
+          class="form-control"
+        />
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" (click)="useMyLocation()" class="btn-secondary">
+        📍 Usar mi ubicación
+      </button>
+      <button type="submit" [disabled]="form.invalid || loading" class="btn-primary">
+        <span *ngIf="loading" class="spinner"></span>
+        {{ loading ? 'Verificando...' : 'Verificar cobertura' }}
+      </button>
+    </div>
+
+  </form>
+
+  <!-- Error general -->
+  <div *ngIf="error" class="alert alert-error">
+    ❌ {{ error }}
+  </div>
+
+  <!-- Resultado: DENTRO de cobertura -->
+  <div *ngIf="result?.isInCoverage" class="alert alert-success">
+    <div class="alert-icon">✅</div>
+    <div class="alert-body">
+      <strong>{{ result!.message }}</strong>
+      <p *ngIf="result!.nearestZone">Zona de entrega: <b>{{ result!.nearestZone!.name }}</b></p>
+    </div>
+  </div>
+
+  <!-- Resultado: FUERA de cobertura -->
+  <div *ngIf="result && !result.isInCoverage" class="alert alert-warning">
+    <div class="alert-icon">⚠️</div>
+    <div class="alert-body">
+      <strong>{{ result.message }}</strong>
+
+      <div *ngIf="result.suggestedAddresses && result.suggestedAddresses.length > 0" class="suggestions">
+        <p><b>Direcciones cercanas con cobertura:</b></p>
+        <ul>
+          <li *ngFor="let s of result.suggestedAddresses">
+            📍 {{ s.address }}
+            <small class="distance">(a {{ s.distanceKm.toFixed(1) }} km de tu ubicación)</small>
+          </li>
+        </ul>
+      </div>
+
+      <p *ngIf="!result.suggestedAddresses || result.suggestedAddresses.length === 0" class="no-suggestions">
+        Por el momento no tenemos cobertura en tu zona. ¡Próximamente expandiremos nuestro servicio!
+      </p>
+    </div>
+  </div>
+
+</div>
+

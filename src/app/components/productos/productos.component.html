@@ -1,0 +1,282 @@
+<div class="product-management">
+    <div class="management-header">
+        <h1>Gestión de Productos</h1>
+        <div class="header-actions">
+            <button class="btn-add" (click)="openCreateModal()">➕ Agregar Producto</button>
+            <a routerLink="/admin" class="btn-back">← Volver al Dashboard</a>
+        </div>
+    </div>
+
+    <!-- Lista -->
+    <div class="products-grid">
+        <div *ngFor="let p of productos" class="product-admin-card">
+            <img src="{{p.imagen}}" alt="{{ p.nombre }}" class="product-image" />
+
+            <div class="product-details">
+                <h3>{{ p.nombre }}</h3>
+                <p>{{ p.descripcion }}</p>
+                <div class="product-meta">
+                    <span class="product-cat">{{ p.categoria }}</span>
+                </div>
+            </div>
+
+            <div class="product-actions">
+                <div class="price-section">
+                    <span class="price-label">Precio:</span>
+                    <div *ngIf="selectedProduct?.id !== p.id" class="price-display">
+                        <span class="price">Bs. {{ p.precio }}</span>
+                        <button (click)="startEditPrice(p)" class="btn-edit">✏️ Editar</button>
+                    </div>
+                    <div *ngIf="selectedProduct?.id === p.id && editMode" class="price-edit">
+                        <input type="number" [(ngModel)]="newPrice" step="0.01" min="0" class="price-input" />
+                        <button (click)="savePrice()" class="btn-save">✓</button>
+                        <button (click)="cancelEdit()" class="btn-cancel">✗</button>
+                    </div>
+                </div>
+
+                <div class="availability-section">
+                    <span class="availability-label">Disponibilidad:</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" [checked]="p.disponible" (change)="toggleAvailability(p)" />
+                        <span class="slider"></span>
+                    </label>
+                    <span [class.available]="p.disponible" [class.unavailable]="!p.disponible">
+                        {{ p.disponible ? 'Disponible' : 'No disponible' }}
+                    </span>
+                </div>
+
+                <div class="card-actions">
+                    <button (click)="editar(p)" class="btn-edit">✏️</button>
+                    <button (click)="eliminar(p.id!)" class="btn-delete">🗑️</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════ MODAL ══════════════ -->
+<div class="modal-overlay" *ngIf="showCreateModal" (click)="closeCreateModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+
+        <div class="modal-header">
+            <h2>{{ editando ? 'Editar Producto' : 'Agregar Producto' }}</h2>
+            <button class="btn-close" (click)="closeCreateModal()">✕</button>
+        </div>
+
+        <div class="modal-body">
+
+            <!-- Nombre -->
+            <div class="form-group">
+                <label>Nombre <span class="required">*</span></label>
+                <input
+                    [(ngModel)]="form.nombre"
+                    type="text"
+                    placeholder="Nombre del producto"
+                    (ngModelChange)="limpiarError('nombre')"
+                    [class.input-error]="formErrors['nombre']"
+                />
+                <span class="error-msg" *ngIf="formErrors['nombre']">
+                    ⚠ {{ formErrors['nombre'] }}
+                </span>
+            </div>
+
+            <!-- Descripción -->
+            <div class="form-group">
+                <label>Descripción <span class="required">*</span></label>
+                <textarea
+                    [(ngModel)]="form.descripcion"
+                    rows="3"
+                    placeholder="Descripción del producto"
+                    (ngModelChange)="limpiarError('descripcion')"
+                    [class.input-error]="formErrors['descripcion']"
+                ></textarea>
+                <div class="field-footer">
+                    <span class="error-msg" *ngIf="formErrors['descripcion']">
+                        ⚠ {{ formErrors['descripcion'] }}
+                    </span>
+                    <!-- Por esto: -->
+                    <span class="char-count" [class.char-limit]="form.descripcion.length > 180">
+                        {{ form.descripcion.length }}/200
+                    </span>
+                </div>
+            </div>
+
+            <!-- Precio -->
+            <div class="form-group">
+                <label>Precio (Bs.) <span class="required">*</span></label>
+                <input
+                    [(ngModel)]="form.precio"
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    placeholder="0.00"
+                    (ngModelChange)="limpiarError('precio')"
+                    [class.input-error]="formErrors['precio']"
+                />
+                <span class="error-msg" *ngIf="formErrors['precio']">
+                    ⚠ {{ formErrors['precio'] }}
+                </span>
+            </div>
+
+            <!-- Imagen URL -->
+            <div class="form-group">
+                <label>Imagen (URL) <span class="required">*</span></label>
+                <input
+                    [(ngModel)]="form.imagen"
+                    type="text"
+                    placeholder="https://..."
+                    (ngModelChange)="limpiarError('imagen')"
+                    [class.input-error]="formErrors['imagen']"
+                />
+                <span class="error-msg" *ngIf="formErrors['imagen']">
+                    ⚠ {{ formErrors['imagen'] }}
+                </span>
+                <!-- Preview de imagen si la URL es válida -->
+                <div class="img-preview" *ngIf="form.imagen && !formErrors['imagen']">
+                    <img [src]="form.imagen" alt="Preview" (error)="formErrors['imagen'] = 'No se pudo cargar la imagen, verifica la URL.'" />
+                </div>
+            </div>
+
+            <!-- Ingredientes -->
+            <div class="form-group">
+              <label>Ingredientes principales</label>
+
+              <!-- Input + botón agregar -->
+              <div class="ingrediente-input-row">
+                <input
+                  type="text"
+                  [(ngModel)]="nuevoIngrediente"
+                  placeholder="Ej: Lechuga, Pollo, Tomate..."
+                  (keydown)="onIngredienteKeydown($event)"
+                  (ngModelChange)="limpiarError('ingredientes')"
+                  [class.input-error]="formErrors['ingredientes']"
+                  maxlength="40"
+                />
+                <button type="button" class="btn-add-ing" (click)="agregarIngrediente()">
+                  ➕
+                </button>
+              </div>
+              <span class="error-msg" *ngIf="formErrors['ingredientes']">
+                ⚠ {{ formErrors['ingredientes'] }}
+              </span>
+              <p class="ing-hint">Presiona Enter o ➕ para agregar cada ingrediente.</p>
+
+              <!-- Lista de ingredientes agregados -->
+              <div class="ingredientes-list" *ngIf="form.ingredientes && form.ingredientes.length > 0">
+                <span
+                  class="ingrediente-tag"
+                  *ngFor="let ing of form.ingredientes; let i = index"
+                >
+                  {{ ing }}
+                  <button type="button" (click)="eliminarIngrediente(i)" class="btn-remove-ing">✕</button>
+                </span>
+              </div>
+
+              <p class="ing-empty" *ngIf="!form.ingredientes || form.ingredientes.length === 0">
+                Aún no has agregado ingredientes.
+              </p>
+            </div>
+
+            <!-- Categoría -->
+            <div class="form-group">
+                <label>Categoría <span class="required">*</span></label>
+                <select
+                    [(ngModel)]="form.categoria"
+                    (ngModelChange)="limpiarError('categoria')"
+                    [class.input-error]="formErrors['categoria']"
+                >
+                    <option value="">-- Selecciona una categoría --</option>
+                    <option value="Ensaladas">Ensaladas</option>
+                    <option value="Bowls">Bowls</option>
+                    <option value="Smoothies">Smoothies</option>
+                </select>
+                <span class="error-msg" *ngIf="formErrors['categoria']">
+                    ⚠ {{ formErrors['categoria'] }}
+                </span>
+            </div>
+
+            <!-- Tiempo de preparación -->
+            <div class="form-group">
+                <label>Tiempo de preparación (min)</label>
+                <input
+                    type="number"
+                    min="1"
+                    max="120"
+                    placeholder="Ej: 15"
+                />
+            </div>
+
+            <!-- Calorías -->
+            <div class="form-group">
+                <label>Calorías</label>
+                <input
+                    type="number"
+                    min="0"
+                    max="5000"
+                    placeholder="Ej: 350"
+                />
+            </div>
+
+            <!-- Disponible -->
+            <div class="form-group checkbox-group">
+                <label>
+                    <input [(ngModel)]="form.disponible" type="checkbox" />
+                    Disponible
+                </label>
+            </div>
+
+            <!-- Nota campos obligatorios -->
+            <p class="required-note">
+                <span class="required">*</span> Campos obligatorios
+            </p>
+
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn-cancel" *ngIf="editando" (click)="cancelar()">
+                Cancelar
+            </button>
+            <button class="btn-save" (click)="guardar()">
+                {{ editando ? '💾 Actualizar' : '➕ Agregar' }}
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+<!--
+<div style="max-width:700px; margin:auto; padding:20px; font-family:sans-serif">
+  <h1>🍔 Menú Fast Food</h1>
+
+  //formulario
+  <div style="border:1px solid #ddd; padding:16px; border-radius:8px; margin-bottom:24px">
+    <h3>{{ editando ? 'Editar' : 'Nuevo' }} Producto</h3>
+    <input [(ngModel)]="form.nombre" placeholder="Nombre" style="display:block;width:100%;margin-bottom:8px;padding:8px"><br>
+    <input [(ngModel)]="form.descripcion" placeholder="Descripción" style="display:block;width:100%;margin-bottom:8px;padding:8px"><br>
+    <input [(ngModel)]="form.precio" type="number" placeholder="Precio" style="display:block;width:100%;margin-bottom:8px;padding:8px"><br>
+    <input [(ngModel)]="form.categoria" placeholder="Categoría" style="display:block;width:100%;margin-bottom:8px;padding:8px"><br>
+    <label>
+      <input [(ngModel)]="form.disponible" type="checkbox"> Disponible
+    </label><br><br>
+    <button (click)="guardar()" style="margin-right:8px;padding:8px 16px;background:#e67e22;color:white;border:none;border-radius:4px;cursor:pointer">
+      {{ editando ? 'Actualizar' : 'Agregar' }}
+    </button>
+    <button *ngIf="editando" (click)="cancelar()" style="padding:8px 16px;cursor:pointer">Cancelar</button>
+  </div>
+
+  //lista
+  <div *ngFor="let p of productos" style="border:1px solid #eee;padding:12px;border-radius:8px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <strong>{{ p.nombre }}</strong> — ${{ p.precio }}<br>
+      <small>{{ p.descripcion }} | {{ p.categoria }} | {{ p.disponible ? '✅' : '❌' }}</small>
+    </div>
+    <div>
+      <button (click)="editar(p)" style="margin-right:8px;padding:6px 12px;cursor:pointer">✏️</button>
+      <button (click)="eliminar(p.id!)" style="padding:6px 12px;background:#e74c3c;color:white;border:none;border-radius:4px;cursor:pointer">🗑️</button>
+    </div>
+  </div>
+</div> 
+-->

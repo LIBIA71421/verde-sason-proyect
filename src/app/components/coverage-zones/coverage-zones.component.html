@@ -1,0 +1,114 @@
+<div class="admin-coverage">
+
+  <div class="page-header">
+    <h2>🗺️ Zonas de Cobertura</h2>
+    <p>Configura las zonas donde realizamos entregas a domicilio.</p>
+  </div>
+
+  <!-- Mensajes de feedback -->
+  <div *ngIf="successMessage" class="alert alert-success">✅ {{ successMessage }}</div>
+  <div *ngIf="errorMessage"   class="alert alert-error">❌ {{ errorMessage }}</div>
+
+  <!-- Formulario -->
+  <div class="form-card">
+    <h3>{{ editingId ? '✏️ Editar Zona' : '➕ Nueva Zona' }}</h3>
+
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="form-grid">
+
+        <div class="form-group full-width">
+          <label>Nombre de la zona *</label>
+          <input formControlName="name" type="text" placeholder="Ej: Zona Centro" class="form-control" />
+          <span *ngIf="form.get('name')?.invalid && form.get('name')?.touched" class="error-hint">
+            El nombre es requerido (mínimo 2 caracteres).
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label>Latitud centro *</label>
+          <input formControlName="centerLat" type="number" step="any" placeholder="-12.0464" class="form-control" />
+        </div>
+
+        <div class="form-group">
+          <label>Longitud centro *</label>
+          <input formControlName="centerLng" type="number" step="any" placeholder="-77.0428" class="form-control" />
+        </div>
+
+        <div class="form-group">
+          <label>Radio de cobertura (km) *</label>
+          <input formControlName="radiusKm" type="number" step="0.1" min="0.1" placeholder="5" class="form-control" />
+          <span *ngIf="form.get('radiusKm')?.invalid && form.get('radiusKm')?.touched" class="error-hint">
+            El radio debe ser mayor a 0.
+          </span>
+        </div>
+
+        <div class="form-group toggle-group">
+          <label>Estado</label>
+          <label class="toggle-switch">
+            <input type="checkbox" formControlName="active" />
+            <span class="toggle-track">
+              <span class="toggle-thumb"></span>
+            </span>
+            <span class="toggle-label">{{ form.get('active')?.value ? 'Activa' : 'Inactiva' }}</span>
+          </label>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="form.invalid || saving" class="btn-primary">
+          {{ saving ? 'Guardando...' : (editingId ? 'Actualizar zona' : 'Agregar zona') }}
+        </button>
+        <button type="button" *ngIf="editingId" (click)="resetForm()" class="btn-secondary">
+          Cancelar edición
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Tabla de zonas -->
+  <div class="table-card">
+    <h3>Zonas configuradas ({{ zones.length }})</h3>
+
+    <div *ngIf="zones.length === 0" class="empty-state">
+      No hay zonas configuradas. Agrega una para habilitar entregas a domicilio.
+    </div>
+
+    <div *ngIf="zones.length > 0" class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Latitud</th>
+            <th>Longitud</th>
+            <th>Radio</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let z of zones">
+            <td><b>{{ z.name }}</b></td>
+            <td>{{ z.centerLat }}</td>
+            <td>{{ z.centerLng }}</td>
+            <td>{{ z.radiusKm }} km</td>
+            <td>
+              <span [class]="z.active ? 'badge-active' : 'badge-inactive'">
+                {{ z.active ? 'Activa' : 'Inactiva' }}
+              </span>
+            </td>
+            <td class="actions">
+              <button (click)="edit(z)" class="btn-icon" title="Editar">✏️</button>
+              <button (click)="toggleActive(z)" class="btn-icon" [title]="z.active ? 'Desactivar' : 'Activar'">
+                {{ z.active ? '🔴' : '🟢' }}
+              </button>
+              <button (click)="delete(z)" class="btn-icon btn-delete" title="Eliminar">🗑️</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
